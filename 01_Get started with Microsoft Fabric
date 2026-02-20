@@ -1,0 +1,160 @@
+What is Fabric?
+Microsoft Fabric is an end-to-end analytics platform that provides a single, integrated environment
+for data professionals and the business to collaborate on data projects. Fabric provides a set of
+integrated services that enable you to ingest, store, process, and analyze data in a single
+environment.
+
+Microsoft Fabric provides tools for both citizen and professional data practitioners, and integrates
+with tools the business needs to make decisions. Fabric includes the following services:
+1. Data engineering
+2. Data integration
+3. Data warehousing
+4. Real-time intelligence
+5. Data science
+6. Business intelligence
+ 
+Fabric is a unified software-as-a-service (SaaS) platform where all data is stored in a single open
+format in OneLake.
+ 
+OneLake is Fabric&#39;s centralized data storage architecture that enables collaboration by eliminating
+the need to move or copy data between systems. OneLake is built on Azure Data Lake Storage
+(ADLS) and supports various formats, including Delta, Parquet, CSV, and JSON.
+ 
+Apache Parquet
+Apache Parquet is an open source, column-oriented data file format designed for efficient data
+storage and retrieval.
+
+In Microsoft Fabric, workspaces serve as logical containers that help you organize and manage your
+data, reports, and other assets. They provide a clear separation of resources, making it easier to
+control access and maintain security.
+ 
+Traditional roles and challenges
+Data engineers process and curate data for analysts, who then use it to create business reports. This
+process requires extensive coordination, often leading to delays and misinterpretations. Data
+analysts often need to perform downstream data transformations before creating Power BI reports.
+This process is time-consuming and can lack the necessary context, making it harder for analysts to
+connect directly with the data.
+
+Evolution of collaborative workflows
+1. Data engineers can ingest, transform, and load data directly into OneLake using Pipelines,
+which automate workflows and support scheduling. They can store data in lakehouses, using
+the Delta-Parquet format for efficient storage and versioning. Notebooks provide advanced
+scripting capabilities for complex transformations.
+ 
+1. Analytics engineers bridge the gap between data engineering and analysis by curating data
+assets in lakehouses, ensuring data quality, and enabling self-service analytics. They can
+create semantic models in Power BI to organize and present data effectively.
+ 
+1. Data analysts can transform data upstream using dataflows and connect directly to OneLake
+with Direct Lake mode, reducing the need for downstream transformations. They can create
+interactive reports more efficiently using Power BI.
+ 
+
+1. Data scientists can use integrated notebooks with support for Python and Spark to build and
+test machine learning models. They can store and access data in lakehouses and integrate
+with Azure Machine Learning to operationalize and deploy models.
+ 
+1. Low-to-no-code users and citizen developers can discover curated datasets through the
+OneLake catalog and use Power BI templates to quickly create reports and dashboards. They
+can also use dataflows to perform simple ETL tasks without relying on data engineers.
+
+Enable and use Microsoft Fabric: Roles
+1. Fabric admin (formerly Power BI admin): Manages Fabric settings and configurations.
+2. Power Platform admin: Oversees Power Platform services, including Fabric.
+3. Microsoft 365 admin: Manages organization-wide Microsoft services, including Fabric.
+ 
+In Workspace settings, you can configure:
+1. License type to use Fabric features.
+2. OneDrive access for the workspace.
+3. Azure Data Lake Gen2 Storage connection.
+4. Git integration for version control.
+5. Spark workload settings for performance optimization.
+ 
+Items with Fabric workloads
+1. Data Engineering: Create lakehouses and operationalize workflows to build, transform, and
+share your data estate.
+2. Data Factory: Ingest, transform, and orchestrate data.
+3. Data Science: Detect trends, identify outliers, and predict values using machine learning.
+4. Data Warehouse: Combine multiple sources in a traditional warehouse for analytics.
+5. Databases: Create and manage databases with tools to insert, query, and extract data.
+6. Industry Solutions: Use out-of-the-box industry data solutions.
+7. Real-Time Intelligence: Process, monitor, and analyze streaming data.
+8. Power BI: Create reports and dashboards to make data-driven decisions.
+ 
+Fabric also supports a data mesh architecture, allowing decentralized data ownership while
+maintaining centralized governance.
+
+Copilot provides tailored assistance for each Fabric workload:
+ 
+1. Data Engineering and Data Science: Intelligent code completion, automated routine tasks,
+industry-standard code templates, and contextual code suggestions that adapt to specific
+tasks. Copilot helps with data preparation, pipeline building, and insight generation.
+ 
+1. Data Factory: AI-enhanced toolset supporting both citizen and professional data wranglers
+with intelligent code generation for data transformation and code explanations for complex
+tasks.
+ 
+1. Data Warehouse and SQL Database: Natural language to SQL conversion, code completion,
+quick actions, and intelligent insights. Users can describe what they want in plain language,
+and Copilot generates the appropriate SQL queries.
+ 
+
+1. Power BI: Automatic report generation, summary creation for report pages, synonym
+generation for better Q&amp;A capabilities, and natural language querying of data. Business
+users can also use Copilot to extract more insights and chat with the report data.
+ 
+1. Real-Time Intelligence: Advanced AI tool that translates natural language questions into
+Kusto Query Language (KQL) queries, streamlining data analysis for both experienced users
+and citizen data scientists.
+
+The foundation of Microsoft Fabric is a lakehouse, which is built on top of the OneLake scalable
+storage layer and uses Apache Spark and SQL compute engines for big data processing. A lakehouse
+is a unified platform that combines:
+1. The flexible and scalable storage of a data lake
+2. The ability to query and analyze data of a data warehouse
+ 
+ 
+A lakehouse presents as a database and is built on top of a data lake using Delta format tables.
+
+Some benefits of a lakehouse include:
+1. Lakehouses use Spark and SQL engines to process large-scale data and support machine
+learning or predictive modeling analytics.
+2. Lakehouse data is organized in a schema-on-read format, which means you define the
+schema as needed rather than having a predefined schema.
+3. Lakehouses support ACID (Atomicity, Consistency, Isolation, Durability) transactions through
+Delta Lake formatted tables for data consistency and integrity.
+4. Lakehouses are a single location for data engineers, data scientists, and data analysts to
+access and use data.
+
+You can use your lakehouse for many reasons, including:
+1. Analyze using SQL.
+2. Train machine learning models.
+3. Perform analytics on real-time data.
+4. Develop reports in Power BI.
+ 
+Fabric lakehouses also support data governance features including sensitivity labels, and can be
+extended by using Microsoft Purview with your Fabric tenant.
+ 
+ 
+When you create a new lakehouse, you have three different data items automatically created in
+your workspace.
+1. The lakehouse contains shortcuts, folders, files, and tables.
+2. The Semantic model (default) provides an easy data source for Power BI report developers.
+3. The SQL analytics endpoint allows read-only access to query data with SQL
+
+You can work with the data in the lakehouse in two modes:
+1. lakehouse enables you to add and interact with tables, files, and folders in the lakehouse.
+2. SQL analytics endpoint enables you to use SQL to query the tables in the lakehouse and
+manage its relational semantic model.
+
+Ingesting data into your lakehouse is the first step in your ETL process. Use any of the following
+methods to bring data into your lakehouse.
+1. Upload: Upload local files.
+2. Dataflows Gen2: Import and transform data using Power Query.
+
+3. Notebooks: Use Apache Spark to ingest, transform, and load data.
+4. Data Factory pipelines: Use the Copy data activity.
+ 
+Another way to access and use data in Fabric is to use shortcuts. Shortcuts enable you to integrate
+data into your lakehouse while keeping it stored in external storage. Shortcuts are useful when you
+need to source data that&#39;s in a different storage account or even a different cloud provider.
